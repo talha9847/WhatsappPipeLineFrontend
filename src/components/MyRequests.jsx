@@ -19,6 +19,7 @@ import {
 import axios from "axios";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
+import ContactActions from "./ContactActions";
 import { useAuth } from "../context/authContext";
 
 function formatDate(dateStr) {
@@ -412,6 +413,13 @@ export default function MyRequests() {
                                     {data.source || "—"} → {data.destination || "—"}
                                   </p>
                                 )}
+
+                                <ContactActions
+                                  data={data}
+                                  compact
+                                  emptyText={null}
+                                  className="mt-2"
+                                />
                               </div>
                             );
                           })}

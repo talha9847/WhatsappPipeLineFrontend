@@ -18,9 +18,12 @@ import {
   Hash,
   User,
   Loader2,
+  Phone,
 } from "lucide-react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
+import ContactActions from "./ContactActions";
+import { resolveContacts } from "../utils/contacts";
 import { useAuth } from "../context/authContext";
 import axios from "axios";
 
@@ -528,6 +531,21 @@ export default function PostsPage() {
 
                                 <HashtagList hashtags={postItem.hashtags} />
 
+                                {resolveContacts(postItem).length > 0 && (
+                                  <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-800/80 bg-[#070b11] px-3.5 py-3">
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                                      <Phone size={11} />
+                                      Contact
+                                    </span>
+
+                                    <ContactActions
+                                      data={postItem}
+                                      compact
+                                      emptyText={null}
+                                    />
+                                  </div>
+                                )}
+
                                 <div className="mt-4 flex max-w-2xl items-center justify-between text-slate-600">
                                   <button
                                     type="button"
@@ -669,6 +687,21 @@ export default function PostsPage() {
                             </div>
 
                             <HashtagList hashtags={postItem.hashtags} />
+
+                            {resolveContacts(postItem).length > 0 && (
+                              <div className="mt-3 rounded-xl border border-slate-800/80 bg-[#070b11] px-3 py-2.5">
+                                <div className="mb-1.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.15em] text-slate-600">
+                                  <Phone size={10} />
+                                  Contact
+                                </div>
+
+                                <ContactActions
+                                  data={postItem}
+                                  compact
+                                  emptyText={null}
+                                />
+                              </div>
+                            )}
 
                             <div className="mt-3 flex items-center justify-between border-t border-slate-800/70 pt-2">
                               <button

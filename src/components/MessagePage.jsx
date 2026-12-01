@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
+import ContactActions from "./ContactActions";
 import { useAuth } from "../context/authContext";
 import axios from "axios";
 
@@ -681,51 +682,7 @@ export default function MessagesPage() {
                                         Contact
                                       </div>
 
-                                      {m.contactNumber ? (
-                                        <div className="flex flex-wrap gap-2">
-                                          {m.contactNumber
-                                            .split(/[,/]+/)
-                                            .map((num) => num.trim())
-                                            .filter(Boolean)
-                                            .map((num, idx) => {
-                                              const cleanNum = num.replace(
-                                                /[^0-9]/g,
-                                                "",
-                                              );
-
-                                              return (
-                                                <div
-                                                  key={idx}
-                                                  className="flex flex-wrap gap-1.5"
-                                                >
-                                                  <a
-                                                    href={`tel:${num}`}
-                                                    title={`Call ${num}`}
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-3 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:border-slate-600 hover:bg-slate-700 hover:text-white"
-                                                  >
-                                                    <Phone size={11} />
-                                                    Call
-                                                  </a>
-
-                                                  <a
-                                                    href={`https://wa.me/${cleanNum}`}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    title={`WhatsApp ${num}`}
-                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-[11px] font-semibold text-emerald-400 transition hover:border-emerald-500/30 hover:bg-emerald-500/20"
-                                                  >
-                                                    <MessageCircle size={11} />
-                                                    WhatsApp
-                                                  </a>
-                                                </div>
-                                              );
-                                            })}
-                                        </div>
-                                      ) : (
-                                        <span className="text-sm text-slate-600">
-                                          No contact available
-                                        </span>
-                                      )}
+                                      <ContactActions data={m} />
                                     </div>
                                   </div>
                                 </div>
@@ -947,49 +904,7 @@ export default function MessagesPage() {
                                   Contact
                                 </div>
 
-                                {m.contactNumber ? (
-                                  <div className="flex flex-wrap gap-1.5">
-                                    {m.contactNumber
-                                      .split(/[,/]+/)
-                                      .map((num) => num.trim())
-                                      .filter(Boolean)
-                                      .map((num, idx) => {
-                                        const cleanNum = num.replace(
-                                          /[^0-9]/g,
-                                          "",
-                                        );
-
-                                        return (
-                                          <div
-                                            key={idx}
-                                            className="flex flex-wrap gap-1.5"
-                                          >
-                                            <a
-                                              href={`tel:${num}`}
-                                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1.5 text-[10px] font-semibold text-slate-300 transition hover:bg-slate-700 hover:text-white"
-                                            >
-                                              <Phone size={10} />
-                                              Call
-                                            </a>
-
-                                            <a
-                                              href={`https://wa.me/${cleanNum}`}
-                                              target="_blank"
-                                              rel="noopener noreferrer"
-                                              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-400 transition hover:bg-emerald-500/20"
-                                            >
-                                              <MessageCircle size={10} />
-                                              WhatsApp
-                                            </a>
-                                          </div>
-                                        );
-                                      })}
-                                  </div>
-                                ) : (
-                                  <span className="text-xs text-slate-600">
-                                    No contact available
-                                  </span>
-                                )}
+                                <ContactActions data={m} compact />
                               </div>
                             </div>
 
