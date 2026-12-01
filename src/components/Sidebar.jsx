@@ -1,20 +1,17 @@
-import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
-  LayoutDashboard,
   MessageSquare,
-  Users,
-  Settings,
   Car,
   X,
   Notebook,
+  CalendarClock,
 } from "lucide-react";
 
 const NAV_ITEMS = [
   //   { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/messages", label: "Messages", icon: MessageSquare },
   { to: "/post", label: "Posts", icon: Notebook },
-  ,
+  { to: "/my-requests", label: "My Requests", icon: CalendarClock },
 ];
 
 function NavItem({ to, label, icon: Icon, end, onNavigate }) {
